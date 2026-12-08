@@ -21,6 +21,10 @@ Read this whole file before you do anything. It is the source of truth for this 
 - Backend, database, auth and AI provider are decided in later sections (see Section plan). Until then, do NOT add backend code, API keys, auth or AI calls, and do not guess them.
 - Never call an AI provider from the app. All AI calls go through our own backend so keys stay secret and limits can be enforced.
 
+## Backend
+
+The separate `neon-api` project uses Next.js App Router API routes, TypeScript, Drizzle ORM, the Neon serverless Postgres driver, and zod environment validation. API responses use `{ ok: true, data }` for success and `{ ok: false, error: { code, message } }` for errors. All AI calls and secrets stay in the backend, every AI endpoint needs a daily limit, and no endpoint trusts the client for user identity.
+
 ## 3. v1 scope
 
 Included: welcome and sign in, onboarding (4 steps), AI-generated curriculum, dashboard, course page, lesson player with AI notes and a notes library, quizzes and progress (streak and daily goal), AI chat tutor (text, photo of a problem), voice mode (speak, transcribe, answer, read aloud), profile and settings, push reminders.
@@ -113,6 +117,7 @@ Record decisions here as they are made (database, auth provider, AI models, host
 
 - Not decided yet: backend host, database, AI models, speech-to-text and text-to-speech providers.
 - Expo SDK 58.0.1, React Native 0.88.1, placeholder bundle ID/package `com.neonai.app` (confirm before release). Navigation theme foundation uses `@react-navigation/native`.
+- Backend Section 2A stack: Next.js 16.5.1 API, Drizzle ORM 0.45.4, Neon serverless driver 1.2.2, and zod 4.6.7. Only the `app_meta` table is scaffolded; backend auth and AI remain undecided.
 
 ## 10. Build log
 
@@ -122,3 +127,4 @@ Newest entry at the bottom. Add one per section.
 
 - Section 1 — Added the Expo/Router navigation skeleton, dark design tokens, fonts, accessible shared components, dev-only design preview, lint/typecheck/format tooling, environment helper, and project docs. Kept backend, auth, database, AI, and real data out of scope. Decisions: Expo SDK 58.0.1, React Native 0.88.1, placeholder bundle ID/package `com.neonai.app`. Unfinished: confirm the bundle ID before release; app icon assets are intentionally not defined yet.
 - Welcome screen fix — Moved the bottom content fade into the pinned action bar so it no longer overlays the header.
+- Section 2A — Created the separate `neon-api` Next.js API project with strict TypeScript, Drizzle/Neon database scaffold, zod env validation, `app_meta` migration, health endpoint, standardized API responses, request IDs, security headers, auth placeholder, docs, and tooling. Typecheck, lint, and migration generation pass. The first migration is not yet applied because `.env.local`/`DATABASE_URL` has not been supplied; no secrets were created or committed.
