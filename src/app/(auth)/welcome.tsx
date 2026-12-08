@@ -104,8 +104,8 @@ export default function Welcome() {
             </View>
           </View>
         </ScrollView>
-        <View pointerEvents="none" style={styles.fade} />
         <View style={styles.bottomBar}>
+          <View pointerEvents="none" style={styles.fade} />
           <Link href="/sign-in" asChild>
             <Button label="Continue with Google" accessibilityLabel="Continue with Google" />
           </Link>
@@ -159,5 +159,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     gap: spacing.md,
     paddingTop: spacing.lg,
+    position: 'relative',
   },
 });
