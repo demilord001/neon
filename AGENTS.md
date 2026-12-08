@@ -70,7 +70,7 @@ Dark theme only for v1. Put every value below in `src/theme/` as tokens and neve
 
 - TypeScript strict. No `any` unless commented with a reason.
 - Folder layout:
-  - `app/` routes only (Expo Router): `(auth)`, `(onboarding)`, `(tabs)`, `lesson`, `course`.
+  - `src/app/` routes only (Expo Router): `(auth)`, `(onboarding)`, `(tabs)`, `lesson`, `course`.
   - `src/theme/` tokens. `src/components/` shared UI. `src/features/<name>/` feature code. `src/lib/` helpers and API client.
   - `prompts/` saved build prompts. `docs/` notes and decisions.
 - Small, reusable components. One component per file. Name files after their component.
@@ -112,7 +112,7 @@ Must-haves for Jan 1: sections 1 to 9, 11 and 13. Sections 10 and 12 may move to
 Record decisions here as they are made (database, auth provider, AI models, hosting).
 
 - Not decided yet: backend host, database, AI models, speech-to-text and text-to-speech providers.
-- Expo SDK 58.0.1, React Native 0.88.1, placeholder bundle ID/package `com.neonai.app` (confirm before release).
+- Expo SDK 58.0.1, React Native 0.88.1, placeholder bundle ID/package `com.neonai.app` (confirm before release). Navigation theme foundation uses `@react-navigation/native`.
 
 ## 10. Build log
 
