@@ -1,5 +1,6 @@
 import { Link } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { AppText, Button, Card, Chip, Logo, Screen } from '@/components';
 import { WelcomeArt } from '@/components/WelcomeArt';
 import { colors, radius, spacing } from '@/theme';
@@ -70,42 +71,32 @@ export default function Welcome() {
               {benefits.map((benefit) => (
                 <View key={benefit} style={styles.benefitRow}>
                   <View accessibilityLabel="Benefit" style={styles.benefitDot} />
-                  <AppText>{benefit}</AppText>
+                  <AppText style={styles.benefitText}>{benefit}</AppText>
                 </View>
               ))}
             </View>
           </View>
           <View style={styles.legal}>
-            <View style={styles.legalText}>
-              <AppText variant="small" muted>
-                By continuing you agree to the{' '}
-              </AppText>
-              <Link href="/terms" asChild>
-                <Pressable accessibilityLabel="Terms" accessibilityRole="link" style={styles.legalLink}>
-                  <AppText variant="small" style={styles.linkText}>
-                    Terms
-                  </AppText>
-                </Pressable>
+            <AppText variant="small" muted style={styles.legalText}>
+              By continuing you agree to the{' '}
+              <Link href="/terms" accessibilityLabel="Terms" accessibilityRole="link" style={styles.linkText}>
+                Terms
+              </Link>{' '}
+              and{' '}
+              <Link
+                href="/privacy"
+                accessibilityLabel="Privacy Policy"
+                accessibilityRole="link"
+                style={styles.linkText}
+              >
+                Privacy Policy
               </Link>
-              <AppText variant="small" muted>
-                {' '}
-                and{' '}
-              </AppText>
-              <Link href="/privacy" asChild>
-                <Pressable accessibilityLabel="Privacy Policy" accessibilityRole="link" style={styles.legalLink}>
-                  <AppText variant="small" style={styles.linkText}>
-                    Privacy Policy
-                  </AppText>
-                </Pressable>
-              </Link>
-              <AppText variant="small" muted>
-                .
-              </AppText>
-            </View>
+              .
+            </AppText>
           </View>
         </ScrollView>
         <View style={styles.bottomBar}>
-          <View pointerEvents="none" style={styles.fade} />
+          <LinearGradient pointerEvents="none" colors={['transparent', colors.background]} style={styles.fade} />
           <Link href="/sign-in" asChild>
             <Button label="Continue with Google" accessibilityLabel="Continue with Google" />
           </Link>
@@ -120,11 +111,11 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   screenContent: { flex: 1 },
-  scrollContent: { gap: spacing.xl, paddingBottom: 180 },
+  scrollContent: { gap: spacing.xl, paddingBottom: 220 },
   heroCopy: { gap: spacing.lg },
   primaryText: { color: colors.primary },
   section: { gap: spacing.lg },
-  stepRow: { flexDirection: 'row', gap: spacing.lg },
+  stepRow: { flexDirection: 'row', gap: spacing.lg, minWidth: 0 },
   stepNumber: {
     alignItems: 'center',
     backgroundColor: colors.selectedTint,
@@ -135,28 +126,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 44,
   },
-  stepCopy: { flex: 1, gap: spacing.sm },
+  stepCopy: { flex: 1, flexShrink: 1, gap: spacing.sm, minWidth: 0 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   benefits: { gap: spacing.lg },
-  benefitRow: { alignItems: 'center', flexDirection: 'row', gap: spacing.md },
-  benefitDot: { backgroundColor: colors.primary, borderRadius: 4, height: 8, width: 8 },
+  benefitRow: { alignItems: 'center', flexDirection: 'row', gap: spacing.md, minWidth: 0 },
+  benefitDot: { backgroundColor: colors.primary, borderRadius: 4, flexShrink: 0, height: 8, width: 8 },
+  benefitText: { flex: 1, flexShrink: 1, minWidth: 0 },
   legal: { alignItems: 'center', paddingTop: spacing.sm },
-  legalText: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
-  legalLink: { minHeight: 44, justifyContent: 'center' },
+  legalText: { textAlign: 'center' },
   linkText: { color: colors.primary },
   fade: {
-    backgroundColor: colors.background,
-    height: spacing.lg,
+    height: spacing.xxl,
     left: 0,
-    opacity: 0.92,
     position: 'absolute',
     right: 0,
-    top: 0,
+    top: -spacing.xxl,
   },
   bottomBar: {
     backgroundColor: colors.background,
-    borderTopColor: colors.border,
-    borderTopWidth: 1,
     gap: spacing.md,
     paddingTop: spacing.lg,
     position: 'relative',

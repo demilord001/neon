@@ -17,7 +17,7 @@ export function Chip({
       onPress={onPress}
       style={[styles.chip, selected && styles.selected]}
     >
-      <AppText variant="small" style={selected ? styles.selectedText : undefined}>
+      <AppText variant="small" style={[styles.label, selected && styles.selectedText]}>
         {label}
       </AppText>
     </Pressable>
@@ -30,9 +30,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.chip,
     borderWidth: 1,
     minHeight: 44,
+    maxWidth: '100%',
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
   },
+  label: { flexShrink: 1 },
   selected: { backgroundColor: colors.selectedTint, borderColor: colors.primary },
   selectedText: { color: colors.primary },
 });
