@@ -1,5 +1,5 @@
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
-import Svg, { Circle, Ellipse, Line, Path, Polygon, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Line, Polygon, Rect, Text as SvgText } from 'react-native-svg';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -116,14 +116,43 @@ export function WelcomeArt() {
             y2="56"
           />
           <Rect fill="#0A0714" height="30" rx="8" stroke="#22D3EE" strokeWidth="2" width="30" x="156" y="13" />
-          <Path
-            d="M163 35V21l15 14V21"
-            fill="none"
+          <Line
             stroke="#22D3EE"
             strokeLinecap="round"
-            strokeLinejoin="round"
             strokeWidth="2.2"
+            x1="171"
+            x2="171"
+            y1="22"
+            y2="34"
           />
+          <Line
+            stroke="#22D3EE"
+            strokeLinecap="round"
+            strokeWidth="2.2"
+            x1="165"
+            x2="177"
+            y1="28"
+            y2="28"
+          />
+          <Line
+            stroke="#22D3EE"
+            strokeLinecap="round"
+            strokeWidth="1.6"
+            x1="167.5"
+            x2="174.5"
+            y1="24.5"
+            y2="31.5"
+          />
+          <Line
+            stroke="#22D3EE"
+            strokeLinecap="round"
+            strokeWidth="1.6"
+            x1="174.5"
+            x2="167.5"
+            y1="24.5"
+            y2="31.5"
+          />
+          <Circle cx="171" cy="28" fill="#22D3EE" r="1.8" />
         </Svg>
       </AnimatedView>
     </View>

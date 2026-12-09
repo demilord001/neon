@@ -56,7 +56,7 @@ Dark theme only for v1. Put every value below in `src/theme/` as tokens and neve
 - Radius: buttons 14, cards 16, chips 20. Primary and secondary buttons are 52 high (44 for small ones).
 - Body text is at least 14. Muted text must stay readable on the background.
 - Touch targets are at least 44 by 44.
-- Logo: a rounded square outlined in cyan with a cyan "N" inside (28 by 28 viewBox, rect rx 8, stroke 2, N path `M8 20V8l12 12V8`, stroke 2.4, round caps and joins). The wordmark is "Neon.ai" in Space Grotesk 700.
+- Logo (Neon Spark): a rounded square outlined in cyan (28 by 28 viewBox, rect x 2 y 2 size 24, rx 8, stroke 2) with a cyan 4-ray spark inside — vertical line `(14,8)-(14,20)` and horizontal `(8,14)-(20,14)` stroke 2.2, short diagonals `(10.5,10.5)-(17.5,17.5)` and `(17.5,10.5)-(10.5,17.5)` stroke 1.6, center filled circle at `(14,14)` r 1.8, round caps. No letterforms. The wordmark is "Neon.ai" in Space Grotesk 700.
 - Feel: sleek, calm, trustworthy, student-friendly. Subtle motion only (press feedback, small fades). No clutter, no emoji as icons.
 
 ## 5. Product rules (never break these)
@@ -118,6 +118,7 @@ Record decisions here as they are made (database, auth provider, AI models, host
 - Not decided yet: backend host, database, AI models, speech-to-text and text-to-speech providers.
 - Expo SDK 58.0.1, React Native 0.88.1, placeholder bundle ID/package `com.neonai.app` (confirm before release). Navigation theme foundation uses `@react-navigation/native`.
 - Backend Section 2A stack: Next.js 16.5.1 API, Drizzle ORM 0.45.4, Neon serverless driver 1.2.2, and zod 4.6.7. Only the `app_meta` table is scaffolded; backend auth and AI remain undecided.
+- Logo mark: replaced the cyan "N" monogram with Neon Spark (cyan rounded square + 4-ray spark and center dot). Wordmark unchanged.
 
 ## 10. Build log
 
@@ -130,3 +131,4 @@ Newest entry at the bottom. Add one per section.
 - Section 2A — Created the separate `neon-api` Next.js API project with strict TypeScript, Drizzle/Neon database scaffold, zod env validation, `app_meta` migration, health endpoint, standardized API responses, request IDs, security headers, auth placeholder, docs, and tooling. Typecheck, lint, and migration generation pass. The first migration is not yet applied because `.env.local`/`DATABASE_URL` has not been supplied; no secrets were created or committed.
 - Welcome screen layout fixes — Made benefit and card copy shrink and wrap correctly, allowed long learner chips to shrink, replaced the pinned bar's solid strip with an Expo Linear Gradient fade, added scroll clearance below content, and tightened the centered legal copy while keeping Terms and Privacy links pressable. Added `expo-linear-gradient` for the native gradient effect.
 - Logo web accessibility warning — Removed the `accessible` prop forwarded to the web SVG DOM element, retaining its accessibility label. Typecheck, lint, and Expo startup verified.
+- Neon Spark logo — Replaced the cyan "N" monogram with a Neon Spark mark (rounded square + 4-ray spark and center dot) in `Logo` and `WelcomeArt`. Updated the design-system logo spec and decisions log. Wordmark unchanged. Verified typecheck, lint, and Expo startup.
